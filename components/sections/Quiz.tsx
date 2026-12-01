@@ -55,10 +55,11 @@ export default function Quiz() {
           />
 
           <Photo
-            src="/assets/quiz-house.webp"
-            alt="Деревянный дом после отделки"
+            src="/assets/quiz-log-house.webp"
+            alt="Дом из бревна на каменном цоколе среди холмов"
             tone={5}
-            sizes="(max-width: 1024px) 100vw, 32rem"
+            quality={90}
+            sizes="(min-width: 1024px) 32rem, 100vw"
             className="mt-10 hidden aspect-16/10 w-full rounded-3xl border border-white/10 lg:block"
           />
         </div>
