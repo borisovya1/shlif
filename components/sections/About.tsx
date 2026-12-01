@@ -10,12 +10,15 @@ const landscapePortraitSizes =
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-24 bg-bark-100 py-16 sm:py-20 lg:py-28">
+    <section id="about" aria-labelledby="about-title" className="section bg-bark-100">
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
           <div>
-            <p className="text-sm font-bold text-copper-700">О компании</p>
-            <h2 id="about-title" className="mt-3 max-w-2xl font-serif text-3xl leading-tight font-bold tracking-tight text-bark-900 sm:text-4xl lg:text-5xl">
+            <p className="eyebrow">
+              <span className="h-px w-7 bg-copper-500" aria-hidden="true" />
+              О компании
+            </p>
+            <h2 id="about-title" className="mt-3 max-w-2xl font-serif text-h2 font-medium text-bark-900">
               Специализируемся на деревянных домах
             </h2>
           </div>
@@ -29,8 +32,8 @@ export default function About() {
         <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-bark-300 py-6 sm:mt-10 sm:grid-cols-4 sm:py-8">
           {companyStats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end gap-1">
-              <dt className="text-sm text-bark-600">{stat.label}</dt>
-              <dd className="font-serif text-xl font-bold text-copper-700 sm:text-2xl">
+              <dt className="text-[0.9375rem] text-bark-600">{stat.label}</dt>
+              <dd className="nums font-serif text-xl font-medium text-copper-700 sm:text-2xl">
                 {stat.value}
               </dd>
             </div>
@@ -38,7 +41,7 @@ export default function About() {
         </dl>
 
         <section aria-labelledby="team-title" className="mt-12 sm:mt-16">
-          <h3 id="team-title" className="font-serif text-2xl font-bold text-bark-900 sm:text-3xl">
+          <h3 id="team-title" className="font-serif text-2xl font-medium text-bark-900 sm:text-3xl">
             Наша команда
           </h3>
           <ul className="mt-5 grid gap-5 sm:mt-7 sm:grid-cols-2 lg:grid-cols-4">
@@ -47,16 +50,24 @@ export default function About() {
                 key={member.photo}
                 className="grid grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] items-start gap-3 border-b border-bark-300 pb-4 min-[400px]:gap-5 sm:flex sm:flex-col sm:gap-4 sm:border-b-0 sm:pb-0"
               >
-                <Photo
-                  src={member.photo}
-                  alt={`${member.surname} ${member.givenNames}`}
-                  position={member.photoPosition}
-                  sizes={member.landscapePhoto ? landscapePortraitSizes : portraitSizes}
-                  quality={member.landscapePhoto ? 90 : undefined}
-                  className="aspect-[4/5] w-full rounded-lg"
-                />
+                {/* Единая подача портретов: одинаковый кадр, тёплая тонировка и мягкая виньетка
+                    сглаживают разные фоны исходных снимков */}
+                <div className="relative w-full overflow-hidden rounded-xl bg-bark-200 ring-1 ring-bark-300/70">
+                  <Photo
+                    src={member.photo}
+                    alt={`${member.surname} ${member.givenNames}`}
+                    position={member.photoPosition}
+                    sizes={member.landscapePhoto ? landscapePortraitSizes : portraitSizes}
+                    quality={member.landscapePhoto ? 90 : undefined}
+                    className="aspect-[4/5] w-full [&_img]:sepia-[.12] [&_img]:saturate-[.92]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_25%,transparent_55%,rgba(27,23,19,0.28)_100%)]"
+                  />
+                </div>
                 <div>
-                  <h4 className="font-serif text-base leading-snug font-bold text-bark-900 sm:text-lg">
+                  <h4 className="font-serif text-base leading-snug font-medium text-bark-900 sm:text-lg">
                     <span className="block text-lg sm:text-xl">{member.surname}</span>{" "}
                     {member.givenNames}
                   </h4>
@@ -84,7 +95,7 @@ export default function About() {
             className="aspect-[3/2] w-full lg:self-stretch"
           />
           <div className="px-5 py-7 sm:p-9 lg:self-center">
-            <h3 id="support-team-title" className="font-serif text-2xl font-bold text-bark-50 sm:text-3xl">
+            <h3 id="support-team-title" className="font-serif text-2xl font-medium text-bark-50 sm:text-3xl">
               Наш тыл компании
             </h3>
             <dl className="mt-4 divide-y divide-bark-700 text-sm sm:mt-5 sm:text-base">
@@ -99,7 +110,7 @@ export default function About() {
         </section>
 
         <section aria-labelledby="advantages-title" className="mt-12 sm:mt-16">
-          <h3 id="advantages-title" className="font-serif text-2xl font-bold text-bark-900 sm:text-3xl">
+          <h3 id="advantages-title" className="font-serif text-2xl font-medium text-bark-900 sm:text-3xl">
             Почему выбирают нас
           </h3>
           <ul className="mt-5 grid gap-x-8 gap-y-5 sm:mt-7 sm:grid-cols-2 lg:grid-cols-3">

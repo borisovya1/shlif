@@ -51,7 +51,7 @@ export default function Portfolio() {
   }
 
   return (
-    <section id="portfolio" className="scroll-mt-24 bg-white py-20 lg:py-28">
+    <section id="portfolio" className="bg-white py-20 lg:py-28">
       <div className="container-page">
         <SectionHeading
           eyebrow="Портфолио"

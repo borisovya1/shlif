@@ -1,26 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Bitter, Manrope } from "next/font/google";
+import { Golos_Text, Unbounded } from "next/font/google";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { ModalProvider } from "@/components/modals/ModalProvider";
 import CookieConsent from "@/components/ui/CookieConsent";
+import MobileActionBar from "@/components/ui/MobileActionBar";
 import YandexMetrika from "@/components/analytics/YandexMetrika";
 import { site } from "@/lib/site";
 
 import "./globals.css";
 
-const manrope = Manrope({
+// Пара шрифтов: Unbounded (широкий геометрический гротеск) — заголовки и акценты,
+// Golos Text (гротеск с русской кириллицей) — основной текст и интерфейс.
+// У Unbounded нет курсива — italic в акцентах не используем.
+const golos = Golos_Text({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-golos",
 });
 
-const bitter = Bitter({
+const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-bitter",
-  weight: ["600", "700", "800"],
+  variable: "--font-unbounded",
 });
 
 export const metadata: Metadata = {
@@ -84,7 +87,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${manrope.variable} ${bitter.variable}`}>
+    <html lang="ru" className={`${golos.variable} ${unbounded.variable}`}>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
@@ -94,6 +97,7 @@ export default function RootLayout({
           <Header />
           <main id="top">{children}</main>
           <Footer />
+          <MobileActionBar />
           <CookieConsent />
           <YandexMetrika />
         </ModalProvider>

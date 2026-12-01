@@ -24,7 +24,7 @@ export default function ServicesIndexPage() {
     <>
       <section className="bg-bark-950 pt-[8.75rem] pb-16 text-white sm:pt-[10rem] lg:pt-[12.25rem] lg:pb-24">
         <div className="container-page">
-          <nav aria-label="Хлебные крошки" className="text-sm text-bark-400">
+          <nav aria-label="Хлебные крошки" className="text-sm text-bark-500">
             <ol className="flex items-center gap-2">
               <li>
                 <Link href="/" className="transition hover:text-copper-300">
@@ -60,7 +60,7 @@ export default function ServicesIndexPage() {
                     {service.menuTitle ?? service.title}
                   </Link>
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-bark-500">{service.excerpt}</p>
+                <p className="mt-2 text-sm leading-relaxed text-bark-600">{service.excerpt}</p>
 
                 {children.length ? (
                   <ul className="mt-4 space-y-1.5 border-l border-bark-100 pl-3 text-sm">

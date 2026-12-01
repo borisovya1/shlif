@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 
 import { useModals } from "@/components/modals/modal-context";
+import { CheckIcon } from "@/components/ui/icons";
 import { reachGoal } from "@/lib/metrika";
 import { formatPhone, isPhoneComplete } from "@/lib/phone";
 import { submitLead } from "@/lib/submitLead";
@@ -34,13 +35,21 @@ export default function LeadForm({
   const [pending, setPending] = useState(false);
 
   const isDark = tone === "dark";
+  const formId = useId();
 
   // ym-disable-keys — Вебвизор Метрики не записывает ввод в эти поля
   const fieldClass = [
     "ym-disable-keys w-full rounded-full border px-5 py-3.5 text-base outline-none transition",
     isDark
-      ? "border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:border-copper-300"
-      : "border-bark-200 bg-white text-bark-900 placeholder:text-bark-400 focus:border-copper-400",
+      ? "border-white/25 bg-white/10 text-white placeholder:text-white/65 focus:border-copper-300 focus:bg-white/15"
+      : "border-bark-300 bg-white text-bark-900 placeholder:text-bark-500 focus:border-copper-500",
+  ].join(" ");
+
+  const labelClass = `mb-1.5 block pl-5 text-sm font-semibold ${isDark ? "text-bark-200" : "text-bark-700"}`;
+
+  const checkboxClass = [
+    "peer h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-md border-2 transition checked:border-copper-500 checked:bg-copper-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-400",
+    isDark ? "border-white/40 bg-white/10" : "border-bark-300 bg-white",
   ].join(" ");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -99,31 +108,42 @@ export default function LeadForm({
 
       <div className="flex flex-col gap-3">
         {withName ? (
-          <input
-            type="text"
-            name="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="Ваше имя"
-            autoComplete="name"
-            className={fieldClass}
-          />
+          <div>
+            <label htmlFor={`${formId}-name`} className={labelClass}>
+              Имя
+            </label>
+            <input
+              id={`${formId}-name`}
+              type="text"
+              name="name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Как к вам обращаться"
+              autoComplete="name"
+              className={fieldClass}
+            />
+          </div>
         ) : null}
 
-        <input
-          type="tel"
-          name="phone"
-          value={phone}
-          onChange={(event) => setPhone(formatPhone(event.target.value))}
-          onFocus={() => {
-            if (!phone) setPhone("+7 (");
-          }}
-          placeholder="+7 (___) ___-__-__"
-          autoComplete="tel"
-          aria-label="Телефон"
-          aria-invalid={Boolean(error)}
-          className={fieldClass}
-        />
+        <div>
+          <label htmlFor={`${formId}-phone`} className={labelClass}>
+            Телефон
+          </label>
+          <input
+            id={`${formId}-phone`}
+            type="tel"
+            name="phone"
+            value={phone}
+            onChange={(event) => setPhone(formatPhone(event.target.value))}
+            onFocus={() => {
+              if (!phone) setPhone("+7 (");
+            }}
+            placeholder="+7 (___) ___-__-__"
+            autoComplete="tel"
+            aria-invalid={Boolean(error)}
+            className={fieldClass}
+          />
+        </div>
 
         <button
           type="submit"
@@ -141,20 +161,26 @@ export default function LeadForm({
       ) : null}
 
       <label
-        className={`mt-4 flex cursor-pointer items-start gap-3 text-xs leading-relaxed ${
-          isDark ? "text-white/60" : "text-bark-500"
+        className={`mt-4 flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed ${
+          isDark ? "text-white/80" : "text-bark-600"
         }`}
       >
-        <input
-          type="checkbox"
-          name="consent"
-          checked={consent}
-          onChange={(event) => {
-            setConsent(event.target.checked);
-            if (event.target.checked) setError(null);
-          }}
-          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-copper-500"
-        />
+        <span className="relative mt-0.5 grid shrink-0 place-items-center">
+          <input
+            type="checkbox"
+            name="consent"
+            checked={consent}
+            onChange={(event) => {
+              setConsent(event.target.checked);
+              if (event.target.checked) setError(null);
+            }}
+            className={checkboxClass}
+          />
+          <CheckIcon
+            className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 transition peer-checked:opacity-100"
+            strokeWidth={3}
+          />
+        </span>
         <span>
           Я даю{" "}
           <Link

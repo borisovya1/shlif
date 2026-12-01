@@ -41,7 +41,23 @@ export const ChatIcon = (props: IconProps) => (
   </Svg>
 );
 
-export const PinIcon =(props: IconProps) => (
+/** Мессенджер Max — облачко с буквой «M» */
+export const MaxIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z" />
+    <path d="M8.5 15v-5.5l3.5 4 3.5-4V15" />
+  </Svg>
+);
+
+/** Telegram — бумажный самолётик */
+export const TelegramIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M21 4 3 11l6.5 2.5L18 7l-6.5 7.5L17.5 20 21 4Z" />
+    <path d="m9.5 13.5.5 5.5 2.5-3.5" />
+  </Svg>
+);
+
+export const PinIcon = (props: IconProps) => (
   <Svg {...props}>
     <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
     <circle cx="12" cy="10" r="2.5" />

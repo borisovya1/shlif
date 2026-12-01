@@ -2,17 +2,17 @@ import Link from "next/link";
 
 import Logo from "@/components/layout/Logo";
 import CookieSettingsButton from "@/components/ui/CookieSettingsButton";
-import { MailIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
+import { MailIcon, MaxIcon, PhoneIcon, PinIcon, TelegramIcon } from "@/components/ui/icons";
 import { menuGroups, serviceHref } from "@/lib/services";
 import { navLinks, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-bark-950 text-bark-300">
+    <footer className="bg-bark-950 pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-bark-300 lg:pb-0">
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Logo tone="light" />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-bark-400">
+          <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-bark-300">
             {site.description}
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function Footer() {
                 >
                   {site.phone.display}
                 </a>
-                <span className="text-xs text-bark-500">{site.phone.note}</span>
+                <span className="text-[13px] text-bark-400">{site.phone.note}</span>
               </span>
             </li>
             <li className="flex gap-3">
@@ -70,10 +70,11 @@ export default function Footer() {
                 >
                   {site.email.display}
                 </a>
-                <span className="text-xs text-bark-500">{site.email.note}</span>
+                <span className="text-[13px] text-bark-400">{site.email.note}</span>
               </span>
             </li>
-            <li>
+            <li className="flex gap-3">
+              <MaxIcon className="mt-0.5 h-5 w-5 shrink-0 text-copper-400" />
               <a
                 href={site.max.href}
                 target="_blank"
@@ -83,7 +84,8 @@ export default function Footer() {
                 {site.max.display}
               </a>
             </li>
-            <li>
+            <li className="flex gap-3">
+              <TelegramIcon className="mt-0.5 h-5 w-5 shrink-0 text-copper-400" />
               <a
                 href={site.telegram.href}
                 target="_blank"
@@ -105,7 +107,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-6 text-xs text-bark-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-3 py-6 text-[13px] text-bark-400 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <p>
               © {new Date().getFullYear()} {site.name}. Все права защищены.

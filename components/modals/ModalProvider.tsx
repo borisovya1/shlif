@@ -30,13 +30,13 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
         <h2 id="callback-title" className="pr-10 text-2xl font-extrabold text-bark-900">
           Обратный звонок
         </h2>
-        <p className="mt-2 text-sm text-bark-500">
+        <p className="mt-2 text-[0.9375rem] text-bark-600">
           Оставьте номер — перезвоним в течение 15 минут и ответим на вопросы.
         </p>
 
         <LeadForm source="callback" buttonLabel="Жду звонка" className="mt-6" />
 
-        <ul className="mt-6 space-y-2 border-t border-bark-100 pt-5 text-sm text-bark-500">
+        <ul className="mt-6 space-y-2 border-t border-bark-100 pt-5 text-sm text-bark-600">
           {[
             "Работаем по договору",
             "Выезд на замер бесплатно",
@@ -58,7 +58,7 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
           <h2 id="success-title" className="mt-5 text-2xl font-extrabold text-bark-900">
             Заявка отправлена
           </h2>
-          <p className="mt-2 text-bark-500">
+          <p className="mt-2 text-bark-600">
             Перезвоним в течение 30 минут. Если вопрос срочный — звоните{" "}
             <a href={site.phone.href} className="font-semibold text-copper-600">
               {site.phone.display}

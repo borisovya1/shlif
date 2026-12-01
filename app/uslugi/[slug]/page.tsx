@@ -122,7 +122,7 @@ export default async function ServicePage({ params }: PageProps) {
         />
 
         <div className="relative container-page pt-[8.75rem] pb-16 sm:pt-[10rem] lg:pt-[12.25rem] lg:pb-24">
-          <nav aria-label="Хлебные крошки" className="text-sm text-bark-400">
+          <nav aria-label="Хлебные крошки" className="text-sm text-bark-500">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href="/" className="transition hover:text-copper-300">
@@ -193,7 +193,7 @@ export default async function ServicePage({ params }: PageProps) {
             {service.highlights.map((highlight) => (
               <div key={highlight.title} className="card p-6">
                 <h3 className="font-bold text-bark-900">{highlight.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-bark-500">{highlight.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-bark-600">{highlight.text}</p>
               </div>
             ))}
 
@@ -227,7 +227,7 @@ export default async function ServicePage({ params }: PageProps) {
                   <h3 className="text-lg font-bold text-bark-900 group-hover:text-copper-600">
                     {child.title}
                   </h3>
-                  <p className="mt-2 text-sm text-bark-500">{child.excerpt}</p>
+                  <p className="mt-2 text-sm text-bark-600">{child.excerpt}</p>
                   <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-copper-600">
                     Подробнее
                     <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />

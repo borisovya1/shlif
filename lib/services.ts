@@ -630,6 +630,7 @@ export function serviceHref(slug: string): string {
 export const menuGroups = [
   "stroitelstvo",
   "shlifovka",
+  "pokraska",
   "teplyy-shov",
   "obsada",
   "otdelochnye-raboty",

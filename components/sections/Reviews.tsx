@@ -4,7 +4,7 @@ import { reviews } from "@/lib/content";
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="scroll-mt-24 bg-white py-20 lg:py-28">
+    <section id="reviews" className="bg-white py-20 lg:py-28">
       <div className="container-page">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

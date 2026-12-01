@@ -432,7 +432,7 @@ export const heroBenefits = [
 ];
 
 export const companyStats = [
-  { value: "1", label: "Подрядчик на весь цикл" },
+  { value: "Под ключ", label: "Один подрядчик на весь цикл" },
   { value: "1 год", label: "Гарантия на работы" },
   { value: "Договор", label: "С фиксированной сметой" },
   { value: "Бесплатно", label: "Выезд и замер" },

@@ -35,14 +35,14 @@ export default function Logo({
       </span>
       <span className="flex min-w-0 flex-col leading-tight">
         <span
-          className={`truncate text-sm font-extrabold tracking-tight sm:text-base ${
+          className={`truncate font-serif text-base font-medium tracking-[-0.02em] sm:text-[1.0625rem] ${
             isLight ? "text-white" : "text-bark-900"
           }`}
         >
           {site.name}
         </span>
         <span
-          className={`truncate text-[11px] font-medium tracking-wide ${
+          className={`truncate text-xs font-medium tracking-wide ${
             compact ? "hidden sm:block" : ""
           } ${isLight ? "text-bark-300" : "text-bark-400"}`}
         >

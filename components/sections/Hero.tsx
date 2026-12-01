@@ -1,8 +1,7 @@
 import Link from "next/link";
 
-import CallbackButton from "@/components/ui/CallbackButton";
 import Photo from "@/components/ui/Photo";
-import { ArrowRightIcon, ShieldIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, PhoneIcon } from "@/components/ui/icons";
 import { heroBenefits } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -38,41 +37,45 @@ export default function Hero() {
 
       <div className="relative">
         <div className="container-page grid gap-10 pt-[8.25rem] pb-14 sm:gap-14 sm:pt-[11rem] sm:pb-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pt-[13.25rem] lg:pb-28">
-          <div>
-            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-copper-200 uppercase backdrop-blur-sm sm:px-4 sm:text-xs">
-              <ShieldIcon className="h-4 w-4 shrink-0" />
-              <span className="min-w-0">
-                Работаем по договору · Гарантия {site.stats.warranty}
-              </span>
-            </span>
-
-            <h1 className="mt-6 font-serif text-[1.75rem] leading-[1.15] font-bold tracking-tight sm:text-4xl sm:leading-[1.05] lg:text-6xl">
+          <div className="min-w-0">
+            <h1 className="font-serif text-display font-medium text-balance">
               Отделка деревянного дома
-              <span className="mt-2 block text-xl font-semibold text-copper-300 sm:mt-3 sm:text-3xl lg:text-4xl">
+              <span className="mt-3 block text-[0.5em] leading-[1.2] font-normal tracking-[-0.015em] text-copper-300">
                 в {site.regionIn}
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-bark-200">
+            <p className="mt-7 max-w-xl text-base leading-[1.65] text-bark-200 sm:text-lg">
               Шлифовка, покраска, тёплый шов, обсада и комплексные работы под ключ. Гарантия
               на работы, фиксированная смета, бесплатный выезд замерщика.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <CallbackButton className="btn btn-primary">
-                Получить консультацию
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+              <Link href="/#quiz" className="btn btn-primary px-7 py-4 text-base">
+                Рассчитать стоимость
                 <ArrowRightIcon className="h-5 w-5" />
-              </CallbackButton>
-              <Link href="/#services" className="btn btn-ghost-light">
-                Наши услуги
               </Link>
+              <a
+                href={site.phone.href}
+                className="group inline-flex items-center justify-center gap-3 text-[15px] font-semibold text-bark-100 transition hover:text-white sm:justify-start"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 transition group-hover:border-copper-300 group-hover:text-copper-300">
+                  <PhoneIcon className="h-4.5 w-4.5" />
+                </span>
+                <span className="nums">{site.phone.display}</span>
+              </a>
             </div>
 
-            <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-8">
+            <dl className="mt-12 grid grid-cols-2 gap-y-6 border-t border-white/10 pt-8 lg:mt-14">
               {heroBenefits.map((benefit) => (
-                <div key={benefit.title}>
-                  <dt className="font-serif text-xl font-bold text-white">{benefit.title}</dt>
-                  <dd className="mt-1 text-sm text-bark-400">{benefit.text}</dd>
+                <div
+                  key={benefit.title}
+                  className="min-w-0 border-l border-white/15 pr-3 pl-4 sm:pl-5"
+                >
+                  <dt className="font-serif text-[0.875rem] leading-snug [overflow-wrap:break-word] font-medium tracking-[-0.01em] text-white sm:text-lg">
+                    {benefit.title}
+                  </dt>
+                  <dd className="mt-1 text-sm text-bark-300 sm:text-[0.9375rem]">{benefit.text}</dd>
                 </div>
               ))}
             </dl>
@@ -87,8 +90,8 @@ export default function Hero() {
                 sizes="(max-width: 1024px) 0px, 28rem"
                 className="aspect-4/3 w-full rounded-[2rem] border border-white/15"
               />
-              <div className="absolute -bottom-7 -left-12 w-56 rounded-2xl border border-white/15 bg-bark-900/85 px-5 py-4 shadow-2xl shadow-black/40 backdrop-blur-md">
-                <p className="font-serif text-xl leading-snug font-semibold text-balance text-bark-100">
+              <div className="absolute -bottom-7 -left-12 w-64 rounded-2xl border border-white/15 bg-bark-900/85 px-5 py-4 shadow-2xl shadow-black/40 backdrop-blur-md">
+                <p className="font-serif text-base leading-snug font-medium tracking-[-0.01em] text-balance text-bark-100">
                   Мы бережём и улучшаем то,{" "}
                   <span className="text-copper-300">что вам дорого</span>
                 </p>

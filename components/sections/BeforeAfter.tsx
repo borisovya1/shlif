@@ -42,7 +42,7 @@ function Compare({ item }: { item: BeforeAfterItem }) {
     <motion.figure
       initial={reduceMotion ? undefined : { opacity: 0, y: 24 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <div
@@ -52,14 +52,28 @@ function Compare({ item }: { item: BeforeAfterItem }) {
         onPointerUp={stopDragging}
         onPointerCancel={stopDragging}
         onDragStart={(event) => event.preventDefault()}
-        className="relative aspect-4/3 w-full cursor-ew-resize touch-none overflow-hidden rounded-3xl border border-bark-200 select-none"
+        className="relative aspect-4/3 w-full cursor-ew-resize touch-none overflow-hidden rounded-3xl border border-bark-200 select-none has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-copper-500 has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-white"
       >
+        {/* Нативный ползунок скрыт визуально, но остаётся для клавиатуры и скринридеров */}
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(position)}
+          onChange={(event) => {
+            setTouched(true);
+            setPosition(Number(event.target.value));
+          }}
+          aria-label={`Сравнение «до и после»: ${item.title}`}
+          className="sr-only"
+        />
+
         <div className="absolute inset-0">
           <Photo
             src={item.afterSrc}
             alt={`${item.title} — после`}
             tone={item.tone}
-            sizes="(max-width: 1024px) 100vw, 36rem"
+            sizes="(min-width: 1280px) 576px, (min-width: 1024px) 45vw, 100vw"
             className="h-full w-full"
           />
         </div>
@@ -72,15 +86,25 @@ function Compare({ item }: { item: BeforeAfterItem }) {
             src={item.beforeSrc}
             alt={`${item.title} — до`}
             tone={item.tone + 6}
-            sizes="(max-width: 1024px) 100vw, 36rem"
+            sizes="(min-width: 1280px) 576px, (min-width: 1024px) 45vw, 100vw"
             className="h-full w-full"
           />
         </div>
 
-        <span className="absolute top-4 left-4 rounded-full bg-bark-950/70 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-bark-950/75 px-3.5 py-1.5 text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase shadow-sm backdrop-blur-md transition-opacity duration-200"
+          style={{ opacity: position < 12 ? 0 : 1 }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-bark-300" />
           До
         </span>
-        <span className="absolute top-4 right-4 rounded-full bg-bark-950/70 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-copper-500 px-3.5 py-1.5 text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase shadow-md shadow-bark-950/30 transition-opacity duration-200"
+          style={{ opacity: position > 88 ? 0 : 1 }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-white" />
           После
         </span>
 
@@ -104,22 +128,9 @@ function Compare({ item }: { item: BeforeAfterItem }) {
         </div>
       </div>
 
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={Math.round(position)}
-        onChange={(event) => {
-          setTouched(true);
-          setPosition(Number(event.target.value));
-        }}
-        aria-label={`Сравнение «до и после»: ${item.title}`}
-        className="mt-4 w-full"
-      />
-
-      <figcaption className="mt-3">
-        <h3 className="font-serif text-lg font-bold text-bark-900">{item.title}</h3>
-        <p className="mt-1 text-sm text-bark-500">{item.caption}</p>
+      <figcaption className="mt-4">
+        <h3 className="font-serif text-xl font-medium text-bark-900">{item.title}</h3>
+        <p className="mt-1 text-[0.9375rem] text-bark-600">{item.caption}</p>
       </figcaption>
     </motion.figure>
   );
@@ -127,12 +138,13 @@ function Compare({ item }: { item: BeforeAfterItem }) {
 
 export default function BeforeAfter() {
   return (
-    <section id="before-after" className="scroll-mt-24 bg-bark-50 py-20 lg:py-28">
+    <section id="before-after" className="section bg-white">
       <div className="container-page">
         <SectionHeading
           eyebrow="Результат"
           title="До и после"
           text="Потяните ползунок, чтобы сравнить состояние объекта до начала работ и после сдачи."
+          layout="split"
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-2">

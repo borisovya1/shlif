@@ -79,7 +79,7 @@ export default function Header() {
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-          className={`absolute inset-x-0 top-full z-50 overflow-hidden rounded-b-2xl border-x border-b border-bark-200 bg-bark-50/95 shadow-lg shadow-bark-900/10 backdrop-blur-md xl:hidden ${insetX}`}
+          className={`absolute inset-x-0 top-full z-50 overflow-hidden rounded-b-2xl border-x border-b border-bark-200 bg-bark-50/[0.98] shadow-lg shadow-bark-900/10 backdrop-blur-xl xl:hidden ${insetX}`}
         >
           <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain px-4 py-4">
             <button
@@ -115,7 +115,7 @@ export default function Header() {
                           <li key={child.slug}>
                             <Link
                               href={serviceHref(child.slug)}
-                              className="block py-1.5 text-sm text-bark-500"
+                              className="block py-1.5 text-[0.9375rem] text-bark-600"
                             >
                               {child.menuTitle ?? child.title}
                             </Link>
@@ -147,7 +147,7 @@ export default function Header() {
               <a href={site.phone.href} className="block text-xl font-extrabold text-bark-900">
                 {site.phone.display}
               </a>
-              <p className="mt-1 text-sm text-bark-400">{site.workingHours}</p>
+              <p className="mt-1 text-sm text-bark-600">{site.workingHours}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -169,7 +169,7 @@ export default function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 w-full pt-3 sm:pt-4 lg:pt-5">
         <div
-          className={`${insetX} border border-bark-200 bg-bark-50/95 shadow-lg shadow-bark-900/10 backdrop-blur-md ${
+          className={`${insetX} border border-bark-200 bg-bark-50/[0.98] shadow-lg shadow-bark-900/10 backdrop-blur-xl backdrop-saturate-150 ${
             mobileOpen ? "rounded-t-2xl border-b-0" : "rounded-2xl"
           }`}
         >
@@ -191,7 +191,7 @@ export default function Header() {
                   type="button"
                   onClick={() => setMegaOpen((open) => !open)}
                   aria-expanded={megaOpen}
-                  className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-bark-700 transition hover:bg-bark-100 hover:text-bark-900"
+                  className="flex items-center gap-1.5 rounded-full px-3 py-2 text-[15px] font-medium text-bark-700 transition hover:bg-bark-100 hover:text-bark-900"
                 >
                   Услуги
                   <ChevronDownIcon
@@ -204,7 +204,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-full px-3.5 py-2 text-sm font-semibold text-bark-700 transition hover:bg-bark-100 hover:text-bark-900"
+                  className="rounded-full px-3 py-2 text-[15px] font-medium text-bark-700 transition hover:bg-bark-100 hover:text-bark-900"
                 >
                   {link.label}
                 </Link>
@@ -214,7 +214,7 @@ export default function Header() {
             <div className="flex shrink-0 items-center justify-self-end gap-2 sm:gap-3">
               <a
                 href={site.phone.href}
-                className="hidden px-2 text-sm font-bold whitespace-nowrap text-bark-900 transition hover:text-copper-600 xl:inline-flex"
+                className="nums hidden px-2 text-[15px] font-semibold whitespace-nowrap text-bark-900 transition hover:text-copper-600 xl:inline-flex"
               >
                 {site.phone.display}
               </a>
@@ -268,7 +268,7 @@ export default function Header() {
                             <span className="block text-sm font-bold text-bark-900 group-hover:text-copper-600">
                               {service.menuTitle ?? service.title}
                             </span>
-                            <span className="mt-0.5 block text-xs leading-snug text-bark-400">
+                            <span className="mt-0.5 block text-[13px] leading-snug text-bark-500">
                               {service.excerpt}
                             </span>
                           </span>
@@ -280,7 +280,7 @@ export default function Header() {
                               <li key={child.slug}>
                                 <Link
                                   href={serviceHref(child.slug)}
-                                  className="block text-sm text-bark-500 transition hover:text-copper-600"
+                                  className="block text-sm text-bark-600 transition hover:text-copper-600"
                                 >
                                   {child.menuTitle ?? child.title}
                                 </Link>

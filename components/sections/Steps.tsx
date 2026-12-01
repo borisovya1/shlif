@@ -3,28 +3,34 @@ import { steps } from "@/lib/content";
 
 export default function Steps() {
   return (
-    <section id="steps" className="scroll-mt-24 bg-white py-20 lg:py-28">
+    <section id="steps" className="section section-glow bg-bark-950 text-white">
       <div className="container-page">
         <SectionHeading
           eyebrow="Этапы работы"
           title="Как мы работаем"
           text="От первого выезда до поддержки после сдачи — пять понятных шагов, зафиксированных в договоре."
+          tone="light"
+          layout="split"
         />
 
-        <ol className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-          {steps.map((step, index) => (
-            <li key={step.number} className="relative">
-              <div className="flex items-center gap-4 lg:block">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-bark-900 text-lg font-extrabold text-copper-300">
-                  {step.number}
-                </span>
-                {index < steps.length - 1 ? (
-                  <span className="hidden h-px flex-1 bg-bark-200 lg:absolute lg:top-7 lg:left-16 lg:block lg:w-[calc(100%-3.5rem)]" />
-                ) : null}
-              </div>
+        <ol className="relative mt-16 grid gap-10 lg:mt-20 lg:grid-cols-5 lg:gap-8">
+          {/* Сплошная линия маршрута: вертикальная на мобиле, горизонтальная на десктопе */}
+          <span
+            aria-hidden="true"
+            className="absolute top-3 bottom-3 left-[1.15rem] w-px bg-gradient-to-b from-copper-500 via-copper-500/60 to-copper-500/10 lg:top-[1.4rem] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto lg:bg-gradient-to-r"
+          />
 
-              <h3 className="mt-5 text-lg font-bold text-bark-900">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-bark-500">{step.text}</p>
+          {steps.map((step) => (
+            <li key={step.number} className="relative pl-14 lg:pl-0">
+              <span
+                aria-hidden="true"
+                className="absolute top-4 left-[0.8rem] h-3 w-3 rounded-full border-2 border-copper-400 bg-bark-950 lg:top-[1.03rem] lg:left-0"
+              />
+              <span className="nums block font-serif text-[2.25rem] leading-none font-medium tracking-[-0.02em] text-copper-400 lg:pt-12 lg:text-[2.75rem]">
+                {step.number}
+              </span>
+              <h3 className="mt-4 text-h3 font-semibold text-white">{step.title}</h3>
+              <p className="mt-2 text-small text-bark-300">{step.text}</p>
             </li>
           ))}
         </ol>
