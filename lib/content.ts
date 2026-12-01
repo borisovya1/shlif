@@ -437,3 +437,52 @@ export const companyStats = [
   { value: "Договор", label: "С фиксированной сметой" },
   { value: "Бесплатно", label: "Выезд и замер" },
 ];
+
+export const teamMembers = [
+  {
+    surname: "Климов",
+    givenNames: "Алексей Валерьевич",
+    age: "39 лет",
+    roles: ["Генеральный директор", "Столяр 5-й категории"],
+    education: "Режиссёр",
+    photo: "/assets/team/klimov.webp",
+    photoPosition: "center top",
+  },
+  {
+    surname: "Турков",
+    givenNames: "Дмитрий Сергеевич",
+    age: "34 года",
+    roles: ["Маляр по дереву высшей категории"],
+    education: "Дизайнер архитектурной среды",
+    photo: "/assets/team/turkov.webp",
+    photoPosition: "center top",
+  },
+  {
+    surname: "Шматенков",
+    givenNames: "Александр Николаевич",
+    age: "38 лет",
+    roles: ["Столяр 5-й категории"],
+    education: "Инженер-конструктор",
+    photo: "/assets/team/shmatenkov.webp",
+    photoPosition: "center top",
+  },
+  {
+    surname: "Калашников",
+    givenNames: "Анатолий Степанович",
+    age: "42 года",
+    roles: ["Инженер-технолог"],
+    education: "МГТУ-МАСИ",
+    photo: "/assets/team/kalashnikov.webp",
+    photoPosition: "82% center",
+    landscapePhoto: true,
+  },
+];
+
+export const supportTeam = [
+  { role: "Маркетинг", name: "Анастасия" },
+  { role: "Финансовый отдел", name: "Анна" },
+  { role: "Бухгалтер", name: "Кристина" },
+  { role: "Дизайнер", name: "Ольга" },
+  { role: "Менеджер", name: "Анна" },
+  { role: "Веб-мастер", name: "Антон" },
+];
