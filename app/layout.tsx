@@ -65,6 +65,11 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// При перезагрузке открываем страницу с начала: без восстановления скролла
+// и без прыжка к якорю из адреса (например, /#quiz после кнопки «Рассчитать»).
+// Скрипт должен выполниться до разбора разметки, иначе браузер успеет прокрутить к якорю.
+const resetScrollOnReloadScript = `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);window.scrollTo(0,0);}catch(e){}})();`;
+
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -89,6 +94,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${golos.variable} ${unbounded.variable}`}>
       <body className="font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: resetScrollOnReloadScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
