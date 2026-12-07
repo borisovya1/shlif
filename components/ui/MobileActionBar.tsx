@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type MouseEvent } from "react";
 
 import { MaxIcon, PhoneIcon } from "@/components/ui/icons";
 import {
@@ -15,6 +15,15 @@ import { site } from "@/lib/site";
 // На сервере состояние согласия неизвестно — считаем баннер открытым и панель не показываем
 const getServerConsent = () => undefined;
 const getServerRequested = () => false;
+
+// Next.js не прокручивает повторно, если хеш в адресе уже совпадает с href
+function scrollToQuiz(event: MouseEvent<HTMLAnchorElement>) {
+  const quiz = document.getElementById("quiz");
+  if (!quiz) return;
+  event.preventDefault();
+  quiz.scrollIntoView({ block: "start" });
+  if (window.location.hash !== "#quiz") window.history.pushState(null, "", "/#quiz");
+}
 
 /**
  * Липкая панель действий для мобильных: «Позвонить / Max / Рассчитать».
@@ -80,7 +89,7 @@ export default function MobileActionBar() {
           <MaxIcon className="h-5 w-5 text-copper-600" />
           <span className="hidden min-[400px]:inline">Max</span>
         </a>
-        <Link href="/#quiz" className="btn btn-primary h-12 px-4 text-[15px]">
+        <Link href="/#quiz" onClick={scrollToQuiz} className="btn btn-primary h-12 px-4 text-[15px]">
           Рассчитать
         </Link>
       </nav>
