@@ -1,3 +1,6 @@
+import { solveChallenge } from "altcha-lib";
+import { deriveKey } from "altcha-lib/algorithms/web/pbkdf2";
+
 export type Lead = {
   /** Телефон в виде, который ввёл пользователь */
   phone: string;
@@ -10,18 +13,31 @@ export type Lead = {
   /** Согласие на обработку ПДн (чекбокс в форме) */
   consent: boolean;
   /** Honeypot: люди это поле не видят, боты заполняют */
-  website_url?: string;
+  website_url: string;
 };
+
+async function solveLeadChallenge() {
+  const response = await fetch("/api/lead/", { cache: "no-store", signal: AbortSignal.timeout(10000) });
+  if (!response.ok) return null;
+  const challenge = await response.json();
+  const solution = await solveChallenge({ challenge, deriveKey, timeout: 10000 });
+  return solution && { challenge, solution };
+}
 
 /**
  * Отправляет заявку на серверный маршрут /api/lead, который уже пишет письмо по SMTP.
  * Пароль почты живёт только в переменных окружения на сервере и в браузер не попадает.
  */
 export async function submitLead(lead: Lead): Promise<void> {
+  const altcha = await solveLeadChallenge().catch(() => null);
+  if (!altcha) {
+    throw new Error("Не удалось выполнить проверку. Попробуйте ещё раз или позвоните нам.");
+  }
+
   const response = await fetch("/api/lead/", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(lead),
+    body: JSON.stringify({ ...lead, altcha }),
   });
 
   if (!response.ok) {

@@ -29,7 +29,6 @@ export default function LeadForm({
   const { openSuccess } = useModals();
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -54,6 +53,7 @@ export default function LeadForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
 
     if (!isPhoneComplete(phone)) {
       setError("Введите номер телефона полностью");
@@ -75,7 +75,7 @@ export default function LeadForm({
         source,
         details,
         consent,
-        website_url: company || undefined,
+        website_url: String(formData.get("website_url") ?? ""),
       });
       setPhone("");
       setName("");
@@ -98,8 +98,6 @@ export default function LeadForm({
       <input
         type="text"
         name="website_url"
-        value={company}
-        onChange={(event) => setCompany(event.target.value)}
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"

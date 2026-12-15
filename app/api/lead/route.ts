@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+import { createLeadChallenge, verifyLeadChallenge } from "@/lib/altcha";
 import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -18,12 +19,14 @@ function isRateLimited(ip: string): boolean {
     (timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS,
   );
 
+  if (recent.length >= RATE_LIMIT_MAX) return true;
+
   recent.push(now);
   requestLog.set(ip, recent);
 
   if (requestLog.size > 5000) requestLog.clear();
 
-  return recent.length > RATE_LIMIT_MAX;
+  return false;
 }
 
 function escapeHtml(value: string): string {
@@ -65,17 +68,16 @@ function getSmtpConfig() {
   };
 }
 
+export async function GET() {
+  return NextResponse.json(await createLeadChallenge(), {
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
 export async function POST(request: Request) {
-  const smtp = getSmtpConfig();
-
-  if (!smtp) {
-    console.error("[lead] Не заданы SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS или LEAD_MAIL_TO");
-    return NextResponse.json({ error: "Форма временно недоступна" }, { status: 500 });
-  }
-
   const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ||
     "unknown";
 
   if (isRateLimited(ip)) {
@@ -85,16 +87,24 @@ export async function POST(request: Request) {
     );
   }
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Некорректный запрос" }, { status: 400 });
+  const payload: Record<string, unknown> | null = await request.json().catch(() => null);
+  if (typeof payload?.website_url !== "string") {
+    return NextResponse.json(
+      { error: "Обновите страницу и попробуйте снова." },
+      { status: 400 },
+    );
   }
 
   if (asText(payload.website_url, 100) || asText(payload.company, 100)) {
     console.info("[lead] honeypot, письмо не отправлено");
     return NextResponse.json({ ok: true });
+  }
+
+  const smtp = getSmtpConfig();
+
+  if (!smtp) {
+    console.error("[lead] Не заданы SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS или LEAD_MAIL_TO");
+    return NextResponse.json({ error: "Форма временно недоступна" }, { status: 500 });
   }
 
   if (payload.consent !== true) {
@@ -109,6 +119,13 @@ export async function POST(request: Request) {
 
   if (digits.length !== 11) {
     return NextResponse.json({ error: "Некорректный номер телефона" }, { status: 400 });
+  }
+
+  if (!(await verifyLeadChallenge(payload.altcha))) {
+    return NextResponse.json(
+      { error: "Проверка не пройдена. Отправьте форму ещё раз." },
+      { status: 400 },
+    );
   }
 
   const name = asText(payload.name, 100);
