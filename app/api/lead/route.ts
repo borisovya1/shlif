@@ -7,8 +7,8 @@ import { site } from "@/lib/site";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 1;
 
 /** Простое ограничение частоты в памяти процесса: защита от спама формами */
 const requestLog = new Map<string, number[]>();
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
 
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: "Слишком много заявок. Попробуйте позже или позвоните нам." },
+      { error: "Вы отправляете заявку слишком часто. Попробуйте позже или позвоните нам." },
       { status: 429 },
     );
   }
