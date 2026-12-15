@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import Logo from "@/components/layout/Logo";
 import CookieSettingsButton from "@/components/ui/CookieSettingsButton";
-import { MailIcon, MaxIcon, PhoneIcon, PinIcon, TelegramIcon } from "@/components/ui/icons";
+import { MailIcon, MaxIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
 import { menuGroups, serviceHref } from "@/lib/services";
 import { navLinks, site } from "@/lib/site";
 
@@ -82,17 +82,6 @@ export default function Footer() {
                 className="font-semibold text-white transition hover:text-copper-300"
               >
                 {site.max.display}
-              </a>
-            </li>
-            <li className="flex gap-3">
-              <TelegramIcon className="mt-0.5 h-5 w-5 shrink-0 text-copper-400" />
-              <a
-                href={site.telegram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-white transition hover:text-copper-300"
-              >
-                {site.telegram.display}
               </a>
             </li>
             {/*<li className="flex gap-3">*/}

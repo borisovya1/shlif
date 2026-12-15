@@ -7,7 +7,6 @@ import {
   MailIcon,
   MaxIcon,
   PhoneIcon,
-  TelegramIcon,
 } from "@/components/ui/icons";
 import { site } from "@/lib/site";
 
@@ -17,7 +16,6 @@ const perks = ["Бесплатная консультация", "Без спам
 const contactRows = [
   { icon: PhoneIcon, title: site.phone.display, note: site.phone.note, href: site.phone.href, external: false },
   { icon: MaxIcon, title: site.max.display, note: site.max.note, href: site.max.href, external: true },
-  { icon: TelegramIcon, title: site.telegram.display, note: site.telegram.note, href: site.telegram.href, external: true },
   { icon: MailIcon, title: site.email.display, note: site.email.note, href: site.email.href, external: false },
 ];
 
