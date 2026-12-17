@@ -7,6 +7,8 @@ import { ModalProvider } from "@/components/modals/ModalProvider";
 import CookieConsent from "@/components/ui/CookieConsent";
 import MobileActionBar from "@/components/ui/MobileActionBar";
 import YandexMetrika from "@/components/analytics/YandexMetrika";
+import { localBusinessSchema } from "@/lib/schema";
+import { ogImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -50,6 +52,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.tagline} в ${site.regionShort} | ${site.name}`,
     description: site.description,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.tagline} в ${site.regionShort} | ${site.name}`,
+    description: site.description,
+    images: [ogImage.url],
   },
   robots: {
     index: true,
@@ -70,24 +79,6 @@ export const viewport: Viewport = {
 // Скрипт должен выполниться до разбора разметки, иначе браузер успеет прокрутить к якорю.
 const resetScrollOnReloadScript = `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);window.scrollTo(0,0);}catch(e){}})();`;
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  name: site.name,
-  description: site.description,
-  telephone: site.phone.display,
-  email: site.email.display,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.address.display,
-    addressCountry: "RU",
-  },
-  areaServed: { "@type": "AdministrativeArea", name: site.region },
-  openingHours: "Mo-Su 09:00-21:00",
-  priceRange: "$$",
-  url: site.url,
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -97,7 +88,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: resetScrollOnReloadScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <ModalProvider>
           <Header />

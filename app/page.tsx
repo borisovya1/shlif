@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import About from "@/components/sections/About";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import Contacts from "@/components/sections/Contacts";
-import CtaBanner from "@/components/sections/CtaBanner";
 import Faq from "@/components/sections/Faq";
 import Hero from "@/components/sections/Hero";
 import Quiz from "@/components/sections/Quiz";
@@ -11,6 +10,7 @@ import Services from "@/components/sections/Services";
 import Steps from "@/components/sections/Steps";
 import JsonLd from "@/components/seo/JsonLd";
 import { faq } from "@/lib/content";
+import { socialMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   },
   description: site.description,
   alternates: { canonical: "/" },
-  openGraph: {
-    url: "/",
+  ...socialMeta({
+    path: "/",
     title: `${site.tagline} в ${site.regionShort} | ${site.name}`,
     description: site.description,
-  },
+  }),
 };
 
 const faqSchema = {

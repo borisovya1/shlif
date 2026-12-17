@@ -4,6 +4,7 @@ import Link from "next/link";
 import Contacts from "@/components/sections/Contacts";
 import { ArrowRightIcon, ServiceIcon } from "@/components/ui/icons";
 import { getChildren, menuGroups, serviceHref } from "@/lib/services";
+import { socialMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,12 +12,11 @@ export const metadata: Metadata = {
   description:
     "Все направления работ: шлифовка, покраска, тёплый шов, обсада и окосячка.",
   alternates: { canonical: "/uslugi/" },
-  openGraph: {
-    url: "/uslugi/",
+  ...socialMeta({
+    path: "/uslugi/",
     title: `Услуги: отделка деревянных домов в ${site.regionShort} | ${site.name}`,
-    description:
-      "Все направления работ: шлифовка, покраска, тёплый шов, обсада и окосячка.",
-  },
+    description: "Все направления работ: шлифовка, покраска, тёплый шов, обсада и окосячка.",
+  }),
 };
 
 export default function ServicesIndexPage() {

@@ -14,6 +14,8 @@ import {
   serviceHref,
   services,
 } from "@/lib/services";
+import { localBusinessSchema } from "@/lib/schema";
+import { socialMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -37,11 +39,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: serviceHref(service.slug) },
-    openGraph: {
-      url: serviceHref(service.slug),
+    ...socialMeta({
+      path: serviceHref(service.slug),
       title: `${title} | ${site.name}`,
       description,
-    },
+    }),
   };
 }
 
@@ -90,13 +92,9 @@ export default async function ServicePage({ params }: PageProps) {
     name: service.title,
     description: service.excerpt,
     serviceType: service.menuTitle ?? service.title,
-    areaServed: { "@type": "AdministrativeArea", name: site.region },
-    provider: {
-      "@type": "HomeAndConstructionBusiness",
-      name: site.name,
-      telephone: site.phone.display,
-      url: base,
-    },
+    url: `${base}${serviceHref(service.slug)}`,
+    areaServed: localBusinessSchema.areaServed,
+    provider: { "@id": localBusinessSchema["@id"] },
   };
 
   return (
