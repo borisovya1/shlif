@@ -54,10 +54,6 @@ export default function OfferPage() {
         <h1 className="text-3xl font-extrabold tracking-tight text-bark-900 sm:text-4xl">
           Публичная оферта
         </h1>
-        <p className="mt-4 text-sm text-bark-400">
-          Шаблонный текст: перед публикацией согласуйте формулировки с юристом и укажите
-          реквизиты организации.
-        </p>
 
         <div className="mt-10 space-y-8">
           {sections.map((section) => (
