@@ -55,10 +55,18 @@ export function trackHit(url: string, referer?: string) {
   window.ym?.(METRIKA_ID, "hit", url, referer ? { referer } : undefined);
 }
 
-/** Цель в Метрике. Создайте её в настройках счётчика: «JavaScript-событие» с тем же идентификатором. */
+/**
+ * Цель в Метрике. Создайте её в настройках счётчика: «JavaScript-событие» с тем же идентификатором.
+ * Безопасна: без согласия на cookie window.ym не существует и вызов ничего не делает;
+ * ошибки Метрики (например, блокировщик рекламы) не должны ломать отправку формы.
+ */
 export function reachGoal(goal: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
-  window.ym?.(METRIKA_ID, "reachGoal", goal, params);
+  try {
+    window.ym?.(METRIKA_ID, "reachGoal", goal, params);
+  } catch {
+    // Метрика не критична для работы сайта
+  }
 }
 
 /** Удалить cookie Метрики после отзыва согласия. */

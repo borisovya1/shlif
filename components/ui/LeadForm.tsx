@@ -80,6 +80,8 @@ export default function LeadForm({
       setPhone("");
       setName("");
       setConsent(false);
+      // lead_submit — основная цель для Метрики; "lead" оставлен для обратной совместимости
+      reachGoal("lead_submit", { source });
       reachGoal("lead", { source });
       openSuccess();
     } catch (submitError) {
