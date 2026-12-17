@@ -31,7 +31,7 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
           Обратный звонок
         </h2>
         <p className="mt-2 text-[0.9375rem] text-bark-600">
-          Оставьте номер — перезвоним в течение 15 минут и ответим на вопросы.
+          Оставьте номер — перезвоним в течение 30 минут и ответим на вопросы.
         </p>
 
         <LeadForm source="callback" buttonLabel="Жду звонка" className="mt-6" />
