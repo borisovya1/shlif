@@ -14,6 +14,7 @@ export default function Hero() {
           alt="Отделка деревянного дома"
           tone={1}
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="h-full w-full"
         />

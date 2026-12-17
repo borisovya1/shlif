@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LazyMotion, m } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -13,6 +13,7 @@ import {
   PhoneIcon,
   ServiceIcon,
 } from "@/components/ui/icons";
+import { loadMotionFeatures } from "@/lib/motion";
 import { getChildren, menuGroups, serviceHref } from "@/lib/services";
 import { navLinks, site } from "@/lib/site";
 
@@ -56,7 +57,7 @@ export default function Header() {
   const mobileBackdrop = (
     <AnimatePresence initial={false}>
       {mobileOpen ? (
-        <motion.div
+        <m.div
           key="mobile-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -73,7 +74,7 @@ export default function Header() {
   const mobileMenu = (
     <AnimatePresence initial={false}>
       {mobileOpen ? (
-        <motion.div
+        <m.div
           key="mobile-dropdown"
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
@@ -160,13 +161,13 @@ export default function Header() {
               </button>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );
 
   return (
-    <>
+    <LazyMotion features={loadMotionFeatures}>
       <header className="fixed inset-x-0 top-0 z-50 w-full pt-3 sm:pt-4 lg:pt-5">
         <div
           className={`${insetX} border border-bark-200 bg-bark-50/[0.98] shadow-lg shadow-bark-900/10 backdrop-blur-xl backdrop-saturate-150 ${
@@ -300,6 +301,6 @@ export default function Header() {
         {mobileMenu}
       </header>
       {mobileBackdrop}
-    </>
+    </LazyMotion>
   );
 }

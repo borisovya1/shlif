@@ -1,6 +1,3 @@
-import { solveChallenge } from "altcha-lib";
-import { deriveKey } from "altcha-lib/algorithms/web/pbkdf2";
-
 export type Lead = {
   /** Телефон в виде, который ввёл пользователь */
   phone: string;
@@ -20,6 +17,11 @@ async function solveLeadChallenge() {
   const response = await fetch("/api/lead/", { cache: "no-store", signal: AbortSignal.timeout(10000) });
   if (!response.ok) return null;
   const challenge = await response.json();
+  // altcha-lib нужен только при отправке заявки, поэтому грузим его по требованию, а не в основной JS
+  const [{ solveChallenge }, { deriveKey }] = await Promise.all([
+    import("altcha-lib"),
+    import("altcha-lib/algorithms/web/pbkdf2"),
+  ]);
   const solution = await solveChallenge({ challenge, deriveKey, timeout: 10000 });
   return solution && { challenge, solution };
 }

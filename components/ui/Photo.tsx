@@ -29,6 +29,8 @@ type PhotoProps = {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** Приоритет загрузки: "high" для LCP-картинки первого экрана */
+  fetchPriority?: "high" | "low" | "auto";
   /** "contain" — показать фото целиком (немного отдалить), не обрезая края */
   fit?: "cover" | "contain";
   /** CSS object-position — какую часть фото оставлять в кадре при обрезке */
@@ -45,6 +47,7 @@ export default function Photo({
   className = "",
   sizes = "(max-width: 768px) 100vw, 33vw",
   priority = false,
+  fetchPriority,
   fit = "cover",
   position,
   quality,
@@ -75,6 +78,7 @@ export default function Photo({
           fill
           sizes={sizes}
           priority={priority}
+          fetchPriority={fetchPriority}
           quality={quality}
           style={position ? { objectPosition: position } : undefined}
           draggable={false}

@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { LazyMotion, m, useReducedMotion } from "framer-motion";
 
 import Photo from "@/components/ui/Photo";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { beforeAfter, type BeforeAfterItem } from "@/lib/content";
+import { loadMotionFeatures } from "@/lib/motion";
 
 function Compare({ item }: { item: BeforeAfterItem }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ function Compare({ item }: { item: BeforeAfterItem }) {
   }
 
   return (
-    <motion.figure
+    <m.figure
       initial={reduceMotion ? undefined : { opacity: 0, y: 24 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
@@ -112,7 +113,7 @@ function Compare({ item }: { item: BeforeAfterItem }) {
           className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-white/90"
           style={{ left: `${position}%` }}
         >
-          <motion.span
+          <m.span
             className="pointer-events-none absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-bark-900 shadow-lg"
             animate={
               !touched && !reduceMotion
@@ -124,7 +125,7 @@ function Compare({ item }: { item: BeforeAfterItem }) {
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
               <path d="m9 6-5 6 5 6M15 6l5 6-5 6" />
             </svg>
-          </motion.span>
+          </m.span>
         </div>
       </div>
 
@@ -132,7 +133,7 @@ function Compare({ item }: { item: BeforeAfterItem }) {
         <h3 className="font-serif text-xl font-medium text-bark-900">{item.title}</h3>
         <p className="mt-1 text-[0.9375rem] text-bark-600">{item.caption}</p>
       </figcaption>
-    </motion.figure>
+    </m.figure>
   );
 }
 
@@ -148,9 +149,11 @@ export default function BeforeAfter() {
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
-          {beforeAfter.map((item) => (
-            <Compare key={item.id} item={item} />
-          ))}
+          <LazyMotion features={loadMotionFeatures}>
+            {beforeAfter.map((item) => (
+              <Compare key={item.id} item={item} />
+            ))}
+          </LazyMotion>
         </div>
       </div>
     </section>
