@@ -51,10 +51,10 @@ export default function Hero() {
             </h1>
 
             <p className="mt-7 max-w-xl text-base leading-[1.65] text-bark-200 sm:text-lg">
-              <Link href={serviceHref("shlifovka")} className={heroLink}>Шлифовка</Link>,{" "}
-              <Link href={serviceHref("pokraska")} className={heroLink}>покраска</Link>,{" "}
-              <Link href={serviceHref("teplyy-shov")} className={heroLink}>тёплый шов</Link>,{" "}
-              <Link href={serviceHref("obsada")} className={heroLink}>обсада</Link> и комплексные работы под ключ. Гарантия на работы,
+              <Link prefetch={false} href={serviceHref("shlifovka")} className={heroLink}>Шлифовка</Link>,{" "}
+              <Link prefetch={false} href={serviceHref("pokraska")} className={heroLink}>покраска</Link>,{" "}
+              <Link prefetch={false} href={serviceHref("teplyy-shov")} className={heroLink}>тёплый шов</Link>,{" "}
+              <Link prefetch={false} href={serviceHref("obsada")} className={heroLink}>обсада</Link> и комплексные работы под ключ. Гарантия на работы,
               фиксированная смета, бесплатный выезд замерщика.
             </p>
 
