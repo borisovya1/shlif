@@ -2,9 +2,9 @@ import Link from "next/link";
 
 import Logo from "@/components/layout/Logo";
 import CookieSettingsButton from "@/components/ui/CookieSettingsButton";
-import { MailIcon, MaxIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
+import { MailIcon, MaxIcon, PhoneIcon } from "@/components/ui/icons";
 import { menuGroups, serviceHref } from "@/lib/services";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, operatorIdentity, site } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -102,8 +102,7 @@ export default function Footer() {
               © {new Date().getFullYear()} {site.name}. Все права защищены.
             </p>
             <p>
-              {site.operator.legalName}, ИНН {site.operator.inn}, {site.operator.ogrnLabel}{" "}
-              {site.operator.ogrn}
+              {operatorIdentity()}
             </p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -113,7 +112,7 @@ export default function Footer() {
             <Link href="/soglasie/" className="transition hover:text-copper-300">
               Согласие на обработку данных
             </Link>
-            <Link href="/oferta" className="transition hover:text-copper-300">
+            <Link href="/oferta/" className="transition hover:text-copper-300">
               Публичная оферта
             </Link>
             <CookieSettingsButton className="cursor-pointer transition hover:text-copper-300" />

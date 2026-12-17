@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import LegalPage, { type LegalSection } from "@/components/ui/LegalPage";
-import { site } from "@/lib/site";
+import { operatorAddress, operatorIdentity, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Политика конфиденциальности",
@@ -9,8 +9,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/politika/" },
   robots: { index: false, follow: true },
 };
-
-const { operator } = site;
 
 const sections: LegalSection[] = [
   {
@@ -23,8 +21,8 @@ const sections: LegalSection[] = [
   {
     title: "2. Оператор персональных данных",
     paragraphs: [
-      `${operator.legalName}, ИНН ${operator.inn}, ${operator.ogrnLabel} ${operator.ogrn}.`,
-      `Адрес: ${operator.legalAddress}. Телефон: ${site.phone.display}. Электронная почта: ${site.email.display}.`,
+      `${operatorIdentity()}.`,
+      `${operatorAddress() ? `Адрес: ${operatorAddress()}. ` : ""}Телефон: ${site.phone.display}. Электронная почта: ${site.email.display}.`,
     ],
   },
   {
@@ -89,7 +87,7 @@ const sections: LegalSection[] = [
     title: "10. Ваши права",
     paragraphs: [
       "Вы вправе получить информацию об обработке своих персональных данных, потребовать их уточнения, блокирования или уничтожения, если они неполные, устаревшие, неточные или не нужны для заявленной цели, а также в любой момент отозвать согласие на обработку.",
-      `Для этого направьте обращение на ${site.email.display} или по адресу оператора: ${operator.legalAddress}. Мы ответим в течение 10 рабочих дней с момента получения обращения.`,
+      `Для этого направьте обращение на ${site.email.display}${operatorAddress() ? ` или по адресу оператора: ${operatorAddress()}` : ""}. Мы ответим в течение 10 рабочих дней с момента получения обращения.`,
       "Вы также вправе обжаловать действия оператора в Роскомнадзоре или в суде.",
     ],
   },

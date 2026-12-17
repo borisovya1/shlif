@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import LegalPage, { type LegalSection } from "@/components/ui/LegalPage";
-import { site } from "@/lib/site";
+import { operatorAddress, operatorIdentity, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Согласие на обработку персональных данных",
@@ -10,13 +10,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const { operator } = site;
-
 const sections: LegalSection[] = [
   {
     title: "1. Кто и кому даёт согласие",
     paragraphs: [
-      `Я, действуя своей волей и в своём интересе, отмечая поле «Я даю согласие на обработку персональных данных» в форме на сайте ${site.url}, даю согласие оператору: ${operator.legalName}, ИНН ${operator.inn}, ${operator.ogrnLabel} ${operator.ogrn}, адрес: ${operator.legalAddress} (далее — Оператор), на обработку моих персональных данных на условиях, указанных ниже.`,
+      `Я, действуя своей волей и в своём интересе, отмечая поле «Я даю согласие на обработку персональных данных» в форме на сайте ${site.url}, даю согласие оператору: ${operatorIdentity()}${operatorAddress() ? `, адрес: ${operatorAddress()}` : ""} (далее — Оператор), на обработку моих персональных данных на условиях, указанных ниже.`,
     ],
   },
   {

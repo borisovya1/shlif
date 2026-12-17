@@ -69,6 +69,19 @@ export const site = {
   },
 } as const;
 
+/** Реквизиты оператора одной строкой; пустые значения (ОГРНИП) пропускаются. */
+export function operatorIdentity(): string {
+  const { legalName, inn, ogrn, ogrnLabel } = site.operator;
+  const ogrnText: string = ogrn ? `${ogrnLabel || "ОГРНИП"} ${ogrn}` : "";
+  return [legalName, inn ? `ИНН ${inn}` : "", ogrnText].filter(Boolean).join(", ");
+}
+
+/** Юридический адрес оператора или пустая строка, пока адрес не указан. */
+export function operatorAddress(): string {
+  const address: string = site.operator.legalAddress;
+  return address.trim();
+}
+
 export const navLinks = [
   { label: "Главная", href: "/#top" },
   { label: "Квиз", href: "/#quiz" },

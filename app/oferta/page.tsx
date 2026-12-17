@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { site } from "@/lib/site";
+import { operatorAddress, operatorIdentity, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Публичная оферта",
@@ -41,7 +41,7 @@ const sections = [
   {
     title: "5. Контакты",
     paragraphs: [
-      `Исполнитель: ${site.operator.legalName}, ИНН ${site.operator.inn}, ${site.operator.ogrnLabel} ${site.operator.ogrn}. Адрес: ${site.operator.legalAddress}. Режим работы: ${site.workingHours.toLowerCase()}.`,
+      `Исполнитель: ${operatorIdentity()}. ${operatorAddress() ? `Адрес: ${operatorAddress()}. ` : ""}Режим работы: ${site.workingHours.toLowerCase()}.`,
       `Телефон: ${site.phone.display}. Электронная почта: ${site.email.display}.`,
     ],
   },

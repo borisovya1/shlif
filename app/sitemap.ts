@@ -19,8 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified,
         priority: 0.8,
       })),
-    { url: `${base}/politika/`, lastModified, priority: 0.2 },
-    { url: `${base}/soglasie/`, lastModified, priority: 0.2 },
-    { url: `${base}/oferta/`, lastModified, priority: 0.2 },
+    // /politika/, /soglasie/ и /oferta/ закрыты от индексации (robots: noindex) — в sitemap не нужны.
   ];
 }
