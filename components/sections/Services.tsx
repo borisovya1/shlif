@@ -2,7 +2,10 @@ import Link from "next/link";
 
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ArrowRightIcon, ServiceIcon } from "@/components/ui/icons";
-import { featuredServices, serviceHref } from "@/lib/services";
+import { featuredServices, getChildren, serviceHref } from "@/lib/services";
+
+// Дочерние страницы основных услуг: даём на них прямые ссылки с описательными анкорами
+const subServices = featuredServices.flatMap((service) => getChildren(service));
 
 export default function Services() {
   return (
@@ -45,6 +48,33 @@ export default function Services() {
             </Link>
           ))}
         </div>
+
+        {subServices.length > 0 ? (
+          <nav aria-label="Направления работ" className="mt-10">
+            <p className="text-sm font-semibold text-bark-600">Работаем по направлениям:</p>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {subServices.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={serviceHref(service.slug)}
+                    className="inline-flex rounded-full border border-bark-200 bg-white px-4 py-2 text-sm font-semibold text-bark-700 transition hover:border-copper-300 hover:text-copper-600"
+                  >
+                    {service.menuTitle ?? service.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/uslugi/"
+                  className="inline-flex items-center gap-2 rounded-full border border-copper-300 px-4 py-2 text-sm font-semibold text-copper-600 transition hover:bg-copper-50"
+                >
+                  Все услуги
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        ) : null}
       </div>
     </section>
   );
